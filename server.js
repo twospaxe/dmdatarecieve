@@ -73,6 +73,13 @@ async function startSocket() {
       try {
         const json = JSON.parse(data);
 
+
+        console.log(
+          `📨 WS message received: type=${json.type}` +
+            (json.type === "data"
+              ? ` classification=${json.classification} head=${json.head?.type} bytes=${data.length}`
+              : "")
+        );
         if (json.type === "ping") {
           ws.send(JSON.stringify({ type: "pong", pingId: json.pingId }));
           return;
